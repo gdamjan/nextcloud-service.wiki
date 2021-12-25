@@ -14,3 +14,11 @@ MemoryDenyWriteExecute=no
 ### Are static files served by nginx
 
 No. Since the host and the portable service live in different namespaces, nginx can't see the static files. Luckily, uwsgi has a good enough static file server, that works just as well.
+
+### What host OSs are supported
+
+Any Linux distribution that has systemd later than 240 should work. Kernel would need squashfs support. I've tested on:
+
+* Ubuntu 20.04 and later should work
+* Debian 11
+* ArchLinux
