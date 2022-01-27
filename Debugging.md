@@ -31,5 +31,5 @@ portablectl detach --now --runtime nextcloud
 
 systemd-nspawn can start a container right from the image:
 ```
-sudo systemd-nspawn -i ./nextcloud.raw bash
+sudo systemd-nspawn -i ./nextcloud.raw /usr/bin/sh
 ```
