@@ -1,5 +1,19 @@
 # FAQ
 
+### Running OCC
+
+Unfortunately running OCC is not straight forward, since the service is running in its own RootImage. The full command needs to specify the same directives as the service, or at least the following:
+
+```
+systemd-run --pty --wait --collect --quiet \
+       --uid nextcloud -p DynamicUser=yes \
+       -p StateDirectory=nextcloud \
+       -p RootImage=/var/lib/portables/nextcloud_<VERSION>.raw \
+       /usr/bin/occ
+```
+
+> make sure to specify the correct image file
+
 ### I'm getting a pcre jit error 
 ```
 preg_match(): Allocation of JIT memory failed, PCRE JIT will be disabled. This is likely caused by security restrictions. Either grant PHP permission to allocate executable memory, or set pcre.jit=0
