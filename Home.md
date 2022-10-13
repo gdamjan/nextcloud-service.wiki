@@ -10,7 +10,7 @@ systemd-run --pty --wait --collect --quiet \
        --service-type=exec \
        -p StateDirectory=nextcloud \
        -p RootImage=/var/lib/portables/nextcloud_<VERSION>.raw \
-       /usr/bin/occ
+       /bin/occ
 ```
 
 > make sure to specify the correct image file
