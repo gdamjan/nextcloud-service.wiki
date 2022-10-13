@@ -9,6 +9,7 @@ systemd-run --pty --wait --collect --quiet \
        --uid nextcloud -p DynamicUser=yes \
        --service-type=exec \
        -p StateDirectory=nextcloud \
+       -p TemporaryFileSystem=/var \
        -p RootImage=/var/lib/portables/nextcloud_<VERSION>.raw \
        /bin/occ
 ```
