@@ -4,14 +4,14 @@ By the default the portable service will only listen to the uwsgi protocol socke
 
 We can change the protocol to http, by adding a drop-in to the `nextcloud.service` like this:
 ```
-# /etc/systemd/system/nextcloud.service.d/override.conf
+# /etc/systemd/system/nextcloud-uwsgi.service.d/override.conf
 [Service]
 Environment=UWSGI_PROTOCOL=http
 ```
 
-We can also make the socket listen to a TCP port, by adding this drop-in to the `nextcloud.socket` unit:
+We can also make the socket listen to a TCP port, by adding this drop-in to the `nextcloud-uwsgi.socket` unit:
 ```
-# /etc/systemd/system/nextcloud.socket.d/override.conf
+# /etc/systemd/system/nextcloud-uwsgi.socket.d/override.conf
 [Socket]
 ListenStream=8080
 ```
@@ -21,9 +21,9 @@ ListenStream=8080
 Using the `--runtime` flag to `portablectl` makes these action non-persistent:
 ```
 portablectl attach --now --runtime ./nextcloud.raw
-systemctl cat nextcloud.service nextcloud.socket
-systemctl start nextcloud.service
-systemctl stop nextcloud.service
+systemctl cat nextcloud-uwsgi.service nextcloud-uwsgi.socket
+systemctl start nextcloud-uwsgi.service
+systemctl stop nextcloud-uwsgi.service
 portablectl detach --now --runtime nextcloud
 ```
 
