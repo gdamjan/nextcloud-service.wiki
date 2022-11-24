@@ -27,6 +27,19 @@ Portable service in systemd have automatically enabled [`MemoryDenyWriteExecute=
 MemoryDenyWriteExecute=no
 ```
 
+### Get php info
+
+If you wanna check the PHP configuration, you can invoke `php -i` like this:
+```
+systemd-run --pty --wait --collect --quiet \
+       --uid nextcloud -p DynamicUser=yes \
+       --service-type=exec \
+       -p StateDirectory=nextcloud \
+       -p TemporaryFileSystem=/var \
+       -p RootImage=/var/lib/portables/nextcloud_<VERSION>.raw \
+       /bin/php -i
+```
+
 ### Are static files served by nginx
 
 No. Since the host and the portable service live in different namespaces, nginx can't see the static files. Luckily, uwsgi has a good enough static file server, that works just as well.
