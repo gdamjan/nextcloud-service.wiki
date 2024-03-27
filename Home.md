@@ -6,13 +6,13 @@ Unfortunately running OCC is not straight forward, since the service is running 
 
 ```
 systemd-run --pty --wait --collect --quiet \
-            --uid nextcloud -p DynamicUser=yes \
-            --service-type=exec \
-            -p StateDirectory=nextcloud \
-            -p LogsDirectory=nextcloud \
-            -p TemporaryFileSystem=/var \
-            -p RootImage=/var/lib/portables/nextcloud_27.1.4.raw \
-            /bin/occ
+        --uid nextcloud -p DynamicUser=yes \
+        --service-type=exec \
+        -p StateDirectory=nextcloud \
+        -p LogsDirectory=nextcloud \
+        -p TemporaryFileSystem=/var \
+        -p RootImage=/var/lib/portables/nextcloud_27.1.4.raw \
+        /bin/occ
 ```
 
 > make sure to specify the correct image file
